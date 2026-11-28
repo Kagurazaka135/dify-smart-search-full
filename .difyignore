@@ -10,3 +10,8 @@ __pycache__/
 venv/
 *.difypkg
 ZCode-*.md
+# repo-only: tests, planning docs, audit reports stay out of the published package
+tests/
+TODO.md
+审计-*.md
+任务书-*.md

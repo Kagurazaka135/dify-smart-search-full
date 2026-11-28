@@ -14,6 +14,15 @@ description:
   pt_BR: Ferramenta de motor de busca web em múltiplas rodadas com expansão de consulta, avaliação de qualidade, resumo estruturado e seis backends com fallback automático.
 icon: icon.svg
 icon_dark: icon-dark.svg
+# Declared outbound hosts. The SearXNG base URL and result-page URLs (fetch_content)
+# are assembled at runtime and cannot be listed here; see README "Privacy".
+network:
+  domains:
+    - api.deepseek.com
+    - google.serper.dev
+    - serpapi.com
+    - www.googleapis.com
+    - api.bing.microsoft.com
 resource:
   memory: 268435456
   permission:
