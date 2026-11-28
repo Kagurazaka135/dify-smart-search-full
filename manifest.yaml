@@ -1,4 +1,4 @@
-version: 0.0.6
+version: 0.0.7
 type: plugin
 author: kagurazaka135
 name: smart-search-full
@@ -24,7 +24,7 @@ plugins:
   tools:
     - provider/smart_search_full.yaml
 meta:
-  version: 0.0.6
+  version: 0.0.7
   arch:
     - amd64
     - arm64
