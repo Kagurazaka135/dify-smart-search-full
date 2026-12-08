@@ -33,6 +33,12 @@ Search API keys are supplied by the workspace administrator through the provider
 credentials form in Dify. They are held by the Dify platform, not by this plugin, and
 are never logged or transmitted anywhere other than the corresponding vendor API.
 
+Note on URL-borne credentials: SerpApi and Google require their API key to travel in
+the request URL query string (per those vendors' API design), so the key is visible to
+any proxy, gateway or network-audit layer that records full URLs. The SearXNG base URL
+is stored as a plain URL field; do not embed `user:pass@` in it — configure
+authentication on the SearXNG instance instead.
+
 ## Contact
 
 Open an issue in the plugin's repository for any privacy question.

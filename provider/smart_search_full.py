@@ -1,4 +1,5 @@
 from typing import Any
+from urllib.parse import urlparse
 
 from dify_plugin import ToolProvider
 from dify_plugin.errors.tool import ToolProviderCredentialValidationError
@@ -32,3 +33,17 @@ class SmartSearchFullProvider(ToolProvider):
                 "The Google backend needs both the API key and the Search Engine "
                 "ID (cx)."
             )
+
+        if searxng:
+            # V-09: a scheme + hostname check only. Private/loopback hosts are a
+            # legitimate self-hosted SearXNG deployment and must stay allowed.
+            try:
+                parsed = urlparse(searxng)
+                valid = parsed.scheme.lower() in ("http", "https") and bool(parsed.hostname)
+            except ValueError:
+                valid = False
+            if not valid:
+                raise ToolProviderCredentialValidationError(
+                    "SearXNG base URL must be an http(s) URL with a host, "
+                    "e.g. https://searxng.example.com."
+                )

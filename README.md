@@ -27,6 +27,11 @@ checking, or any question whose answer is spread across several sources.
 3. All LLM work (query expansion, scoring, summarization) runs through Dify's **reverse
    invocation** using your workspace models. The plugin holds no LLM API key of its own.
 
+Credential note: SerpApi and Google place their API key in the request URL query
+string (that is the vendors' API design), so the key can show up in proxy, gateway or
+network-audit logs that record full URLs. For SearXNG, do not embed `user:pass@` in the
+base URL; configure authentication on the SearXNG side instead.
+
 ## Usage
 
 Add the **Smart Search** tool to an agent or workflow, select a model, and ask a
